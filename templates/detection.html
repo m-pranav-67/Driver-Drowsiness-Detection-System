@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="flex items-center justify-center min-h-screen p-4">
+
+<div class="glass rounded-2xl p-8 w-full max-w-4xl mx-4">
+    <h2 class="text-4xl font-bold text-white text-center mb-8">
+        Live Driver Monitoring 🚗
+    </h2>
+
+    <div class="flex flex-col items-center space-y-6">
+
+        <!-- CAMERA FEED -->
+        <div class="glass rounded-xl p-4 w-full max-w-2xl">
+            <img src="{% url 'detection:video_feed' %}" class="w-full rounded-lg" alt="Video Feed">
+        </div>
+
+        <!-- STATUS -->
+        <div class="text-center">
+            <h3 class="text-2xl font-semibold text-white mb-2">Status:</h3>
+            <span id="status" class="text-3xl font-bold status-awake">Awake</span>
+        </div>
+
+        <!-- BACK BUTTON -->
+        <a href="{% url 'dashboard' %}" 
+           class="glass rounded-xl px-6 py-3 text-white font-semibold hover:scale-105 transition-all duration-300 glow">
+            ⬅ Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+</div>
+
+<!-- 🔊 AUDIO -->
+<audio id="alarmSound" src="{% static 'sounds/alarm.mp3' %}"></audio>
+
+<script>
+    const status = document.getElementById('status');
+    const audio = document.getElementById('alarmSound');
+
+    document.body.addEventListener('click', () => {
+        audio.play().then(() => {
+            audio.pause();
+            audio.currentTime = 0;
+        }).catch(() => {});
+    }, { once: true });
+
+    setInterval(async () => {
+        try {
+            const response = await fetch('/detection/status/');
+            const data = await response.json();
+
+            if (data.drowsy) {
+                status.textContent = "Drowsy";
+                status.classList.remove('status-awake');
+                status.classList.add('status-drowsy');
+
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                status.textContent = "Awake";
+                status.classList.remove('status-drowsy');
+                status.classList.add('status-awake');
+            }
+
+        } catch (error) {
+            console.log("Error fetching status:", error);
+        }
+    }, 1000);
+</script>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="flex items-center justify-center min-h-screen bg-gradient-to-r from-blue-900 to-indigo-900">
+
+<form method="POST" class="bg-white p-8 rounded-xl space-y-4 w-80">
+    {% csrf_token %}
+
+    <h2 class="text-xl font-bold text-center">Driver Registration</h2>
+
+    <input type="text" name="username" placeholder="Username" class="w-full p-2 border rounded">
+    <input type="password" name="password" placeholder="Password" class="w-full p-2 border rounded">
+
+    <select name="organization" class="w-full p-2 border rounded">
+        {% for org in orgs %}
+            <option value="{{ org.name }}">{{ org.name }}</option>
+        {% endfor %}
+    </select>
+
+    <input type="text" name="shift" placeholder="Shift" class="w-full p-2 border rounded">
+
+    <button class="w-full bg-blue-600 text-white p-2 rounded">Register</button>
+</form>
+
+</body>
+</html>

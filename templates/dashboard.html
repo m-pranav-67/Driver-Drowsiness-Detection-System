@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Driver Monitor</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #0f0c29, #000000);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .neon-green {
+            box-shadow: 0 0 15px #22c55e, 0 0 30px #22c55e;
+        }
+
+        .neon-purple {
+            box-shadow: 0 0 15px #a855f7, 0 0 30px #a855f7;
+        }
+
+        .neon-red {
+            box-shadow: 0 0 15px #ef4444, 0 0 30px #ef4444;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col items-center justify-center min-h-screen text-white p-6">
+
+    <!-- Title -->
+    <h1 class="text-5xl font-bold mb-3 text-center">
+        🚗 AI Driver Monitor
+    </h1>
+
+    <p class="text-lg text-gray-300 mb-8">
+        Welcome, 
+        <span class="text-green-400 font-semibold">{{ user.username }}</span>
+    </p>
+
+    <!-- Status -->
+    <div class="mb-8 text-center">
+        <p class="text-sm text-gray-400">System Status</p>
+        <h2 class="text-2xl text-green-400 pulse">● Active Monitoring Ready</h2>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl">
+
+        <!-- ✅ FIXED DETECTION -->
+        <a href="{% url 'detection:detect' %}" 
+           class="glass card neon-green rounded-2xl p-8 transition duration-300 text-center">
+            <div class="text-6xl mb-4">🎥</div>
+            <h3 class="text-xl font-semibold mb-2">Start Detection</h3>
+            <p class="text-gray-400 text-sm">Begin real-time monitoring</p>
+        </a>
+
+        <!-- ✅ FIXED LOGS -->
+        <a href="{% url 'detection:logs' %}" 
+           class="glass card neon-purple rounded-2xl p-8 text-center transition duration-300">
+            <div class="text-6xl mb-4">📊</div>
+            <h3 class="text-xl font-semibold mb-2">View Logs</h3>
+            <p class="text-gray-400 text-sm">Analyze driver behavior</p>
+        </a>
+
+        <!-- Logout -->
+        <a href="{% url 'logout' %}" 
+           class="glass card neon-red rounded-2xl p-8 text-center transition duration-300">
+            <div class="text-6xl mb-4">🚪</div>
+            <h3 class="text-xl font-semibold mb-2">Logout</h3>
+            <p class="text-gray-400 text-sm">Exit system safely</p>
+        </a>
+
+    </div>
+
+    <!-- Recent Logs -->
+    <h2 class="text-xl text-white mt-6 mb-2">Recent Alerts</h2>
+
+    <div class="bg-white p-4 rounded-lg w-full max-w-2xl">
+        {% for log in logs %}
+            <p class="text-red-500">
+                {{ log.driver.username }} - {{ log.status }} - {{ log.timestamp }}
+            </p>
+        {% empty %}
+            <p class="text-gray-500">No alerts yet</p>
+        {% endfor %}
+    </div>
+
+    <!-- Footer -->
+    <p class="mt-10 text-gray-500 text-sm">
+        AI Powered Drowsiness Detection System
+    </p>
+
+</body>
+</html>

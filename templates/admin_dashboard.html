@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #0f0c29, #000000);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card {
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+    </style>
+</head>
+
+<body class="text-white p-6">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-4xl font-bold">👨‍💼 Admin Dashboard</h1>
+
+        <div class="flex gap-4">
+            <a href="{% url 'dashboard' %}" class="bg-green-500 px-4 py-2 rounded">Dashboard</a>
+            <a href="{% url 'detection:logs' %}" class="bg-purple-500 px-4 py-2 rounded">Logs</a>
+            <a href="{% url 'logout' %}" class="bg-red-500 px-4 py-2 rounded">Logout</a>
+        </div>
+    </div>
+
+    <!-- Drivers Section -->
+    <h2 class="text-2xl mb-4 text-green-400">🚗 Drivers in Organization</h2>
+
+    <div class="grid md:grid-cols-3 gap-4 mb-8">
+        {% for user in users %}
+        <div class="glass card p-4 rounded-xl">
+            <p class="text-lg font-semibold text-white">
+                👤 {{ user.user.username }}
+            </p>
+            <p class="text-sm text-gray-300">
+                Shift: {{ user.shift|default:"Not assigned" }}
+            </p>
+        </div>
+        {% empty %}
+        <p class="text-gray-400">No drivers found</p>
+        {% endfor %}
+    </div>
+
+    <!-- Logs Section -->
+    <h2 class="text-2xl mb-4 text-purple-400">📊 Driver Activity Logs</h2>
+
+    <div class="glass p-6 rounded-xl max-h-[400px] overflow-y-auto">
+
+        {% for log in logs %}
+        <div class="flex justify-between items-center border-b border-gray-700 py-3">
+            
+            <div>
+                <p class="text-white font-semibold">
+                    {{ log.driver.username }}
+                </p>
+                <p class="text-red-400">
+                    ⚠ {{ log.status }}
+                </p>
+            </div>
+
+            <div class="text-gray-400 text-sm">
+                {{ log.timestamp|date:"M d, Y - H:i:s" }}
+            </div>
+
+        </div>
+        {% empty %}
+        <p class="text-gray-400 text-center py-10">
+            No logs available
+        </p>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

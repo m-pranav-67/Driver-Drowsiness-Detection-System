@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+        }
+        .glass {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+
+<div class="glass p-10 rounded-xl text-white text-center space-y-6">
+
+    <h2 class="text-3xl font-bold">Register As</h2>
+
+    <a href="{% url 'register_admin' %}" class="block bg-purple-600 p-3 rounded">Admin</a>
+    <a href="{% url 'register_driver' %}" class="block bg-blue-600 p-3 rounded">Driver</a>
+    <a href="{% url 'register_user' %}" class="block bg-green-600 p-3 rounded">Normal User</a>
+
+</div>
+
+</body>
+</html>

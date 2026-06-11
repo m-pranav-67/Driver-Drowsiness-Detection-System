@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top, #0f0c29, #000000);
+            color: white;
+            font-family: sans-serif;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body class="p-6 text-center">
+
+    <h1 class="text-4xl font-bold mb-4">🚗 Driver Dashboard</h1>
+
+    <p class="mb-6">
+        Welcome, <span class="text-green-400">{{ user.username }}</span>
+    </p>
+
+    <!-- Buttons -->
+    <div class="flex justify-center gap-6 mb-8">
+
+        <a href="{% url 'detection:detect' %}" class="card bg-green-600">
+            🎥 Start Detection
+        </a>
+
+        <a href="{% url 'detection:logs' %}" class="card bg-purple-600">
+            📊 View Logs
+        </a>
+
+        <a href="{% url 'logout' %}" class="card bg-red-600">
+            🚪 Logout
+        </a>
+
+    </div>
+
+    <!-- Logs -->
+    <h2 class="text-xl mb-4">Recent Logs</h2>
+
+    <div class="bg-white text-black p-4 rounded w-full max-w-2xl mx-auto">
+        {% for log in logs %}
+            <p>
+                {{ log.status }} - {{ log.timestamp }}
+            </p>
+        {% empty %}
+            <p>No logs yet</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
